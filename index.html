@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Sheet: Converting Half of Selected 230 kV Towers to DC</title>
+<meta name="description" content="Planning study deck: converting one circuit on four existing 230 kV corridors in Puerto Rico to DC, for island-split resilience, restart from the south and southern growth. A study model, not for performance.">
+<link rel="icon" type="image/png" href="assets/logo-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="deck.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0A2A2B;overflow:hidden}
+#stage{counter-reset:page;position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s ease}
+#stage>section.active{opacity:1;visibility:visible}
+section aside{display:none}
+section p,section h1,section h2,section h3{margin-top:0}
+table.t{border-collapse:collapse}
+table.t th,table.t td{padding:.35em .6em;border-bottom:1px solid #D3DDD9;vertical-align:top}
+img{display:block}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;display:flex;gap:8px;align-items:center;font:600 14px 'Public Sans',Arial,sans-serif;color:#C7DCD8;z-index:10;opacity:.12;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav button{background:#2A8C82;color:#F6F4EE;border:0;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+@media print{
+ @page{size:1920px 1080px;margin:0}
+ html,body{overflow:visible;background:#fff;height:auto}
+ #stage{counter-reset:page;position:static;transform:none!important;width:1920px;height:auto}
+ #stage>section{position:relative;opacity:1;visibility:visible;page-break-after:always;break-after:page}
+ #nav{display:none}
+ .anim{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade" style="justify-content:space-between">
+<p class="eyebrow">PUERTO RICO BULK POWER SYSTEM · CLEAN-SHEET PLANNING STUDY · DECEMBER 2026</p>
+<div class="col" style="gap:32px">
+<h1 style="width:1560px">Clean Sheet: Converting Half of Selected 230 kV Towers to DC</h1>
+<p class="lead" style="width:1360px;margin:0">Turn one circuit on four existing 230 kV corridors into DC, so the north-east stays lit when the island splits, restarts from the south, and the south is ready for new generation.</p>
+</div>
+<div style="display:flex;gap:48px;align-items:flex-end">
+<div style="width:12px;height:96px;background:#E4572E;border-radius:6px"></div>
+<p class="small" style="width:1360px">Screening model, case scored 85: Aguirre–Aguas Buenas, AES–Sabana Llana, Costa Sur–Manatí and Costa Sur–Aguirre · Same network, generation and load data as the first study · Steady-state AC load flow, island-split frequency and short-circuit screens</p>
+</div>
+<img class="brand" src="assets/logo-white.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>This is a second, independent study on the same data as the first one. The first study removed the metro plants and cost about $4.9 billion. This one asks a narrower question: which existing 230 kV towers should carry DC on one side and AC on the other, so that the north-east gains flexibility, resilience and room to grow. It is cheaper, but it relies on more advanced technology.</aside>
+</section>
+
+<section id="terms" class="paper">
+<p class="eyebrow">KEY TERMS IN PLAIN LANGUAGE</p>
+<h2>Eight words that unlock the rest of the study</h2>
+<div class="term">
+<h3>Half-tower conversion</h3><p>One of the two circuits on an existing 230 kV tower is changed to direct current (DC); the other stays AC. No new towers or routes.</p>
+<h3>Converter station</h3><p>Electronics at each end of a DC circuit that turn AC into DC and back. The operator sets how much power flows, and in which direction.</p>
+<h3>Grid-forming</h3><p>A converter that can create a steady voltage on its own, so it can re-energize a dark area instead of waiting for a power plant.</p>
+<h3>Island split</h3><p>A major fault breaks the island into a north-east and a south-west part. Today the north-east usually blacks out when that happens.</p>
+<h3>Synchronous condenser</h3><p>A spinning machine with a heavy flywheel in a vacuum enclosure. It burns no fuel; it adds grid strength, fault current and inertia.</p>
+<h3>Short-circuit ratio</h3><p>How strong the grid is where a converter connects. Below 3 is weak, below 2 very weak; converters need it strong to stay stable.</p>
+<h3>HTLS conductor</h3><p>New wire that carries about twice the current on the same towers. It upgrades the AC circuit that stays on each converted tower.</p>
+<h3>Stress overload index</h3><p>On a low-availability day, how far lines and transformers go over their ratings when any one line trips. Zero means no overloads.</p>
+</div>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>A reference page the audience can come back to. The two ideas that matter most are the half-tower conversion and grid-forming converters: together they let the operator steer power and restart the north-east from the south.</aside>
+</section>
+
+<section id="exec">
+<p class="eyebrow">EXECUTIVE SUMMARY · WHAT THIS MODEL IS AND WHAT IT FIXES</p>
+<h2>Less money than the first model, more technology: flexibility that keeps the north-east lit</h2>
+<div class="row" style="gap:56px;margin-top:32px">
+<div style="width:820px">
+<h3 style="color:#B8441C;margin-bottom:14px">What it entails</h3>
+<ul class="bul">
+<li>One circuit on four existing 230 kV corridors becomes DC; the circuit beside it stays AC, re-wired with HTLS</li>
+<li>Eight converter stations, grid-forming, set by the operator</li>
+<li>Four 250 MVA vacuum-flywheel synchronous condensers at Bayamón and Sabana Llana, plus a second Bayamón transformer</li>
+<li>Built in four stages over seven years, each one gated</li>
+</ul>
+</div>
+<div style="flex:1">
+<h3 style="color:#B8441C;margin-bottom:14px">What it addresses</h3>
+<ul class="bul">
+<li><b>Island splits:</b> the whole north-east (2,016 MW) stays on at peak, against a blackout today</li>
+<li><b>Restart:</b> 1,200 MW re-energized from the south in the first hours</li>
+<li><b>Growth:</b> about 600 MW more room for southern generation and solar, steerable to the metro</li>
+<li><b>Cost:</b> about $2.24 billion, financed with a DOE loan and a GRIP grant; customers come out about $264 million a year ahead once outage losses are counted</li>
+</ul>
+</div>
+</div>
+<p class="small" style="margin-top:8px;width:1640px"><b>Why it costs less but is harder:</b> it reuses towers and routes instead of a new 700 MW cable and new power plants, but it depends on converters, grid-forming controls, condensers and DC on old towers that need dynamic studies and the grid operator’s acceptance before each stage.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>The first model spent about $4.9 billion to retire the metro plants. This one spends about $2.2 billion on a narrower goal: flexibility. The money goes mostly into power electronics and rotating machines rather than steel and concrete, which is why it is cheaper and why it is technically more demanding. Every figure here is from the screening model and the study document.</aside>
+</section>
+
+<section id="precedents" class="withfoot">
+<p class="eyebrow">BEFORE WE START · PROVEN TECHNOLOGY, SOUND INVESTMENT</p>
+<h2>Proven technology: every part of this model already runs on a grid</h2>
+<table class="t" style="margin-top:22px;font-size:24px">
+<tr><th style="width:25%">In this model</th><th style="width:22%">Precedent</th><th style="width:22%">Owner · supplier</th><th style="width:17%">Size</th><th>In service</th></tr>
+<tr><td class="tag">Half-tower AC/DC on existing towers</td><td>Ultranet, Germany</td><td>Amprion, TransnetBW</td><td>2,000 MW, 342 km</td><td>First DC flow Dec 2026</td></tr><tr><td class="tag">DC on overhead lines, very weak grids</td><td>Caprivi Link, Namibia</td><td>NamPower · ABB, now Hitachi Energy</td><td>300 MW, 350 kV, 950 km</td><td>2010</td></tr><tr><td class="tag">Converters that restart a national grid</td><td>Estlink 1, Estonia–Finland</td><td>Elering, Fingrid · Hitachi Energy</td><td>350 MW, black start</td><td>2006</td></tr><tr><td class="tag">Island grid on multi-terminal DC</td><td>Shetland HVDC, United Kingdom</td><td>SSEN Transmission · Hitachi Energy</td><td>600 MW, 260 km</td><td>2024</td></tr><tr><td class="tag">1,000 MW voltage-source converters</td><td>INELFE, France–Spain</td><td>RTE, Red Eléctrica · Siemens</td><td>2 × 1,000 MW</td><td>2015</td></tr><tr><td class="tag">High-inertia condensers for grid strength</td><td>ElectraNet, Australia · Moneypoint, Ireland</td><td>ElectraNet, ESB · Siemens Energy</td><td>4 units with flywheels · 4,000 MW·s</td><td>2021 · in service</td></tr><tr><td class="tag">250 MVA condensers at grid-operator scale</td><td>Terna, Italy</td><td>Terna · Ansaldo Energia, Hitachi Energy</td><td>15 units in 13 plants</td><td>Since Sept 2014, Sardinia; growing</td></tr><tr><td class="tag">HTLS re-conductoring</td><td>ACCC conductor, 70+ countries</td><td>PGCB Bangladesh, PLN Indonesia and others</td><td>225,000 km, 1,600+ projects</td><td>Since 2005</td></tr>
+</table>
+<p class="small" style="margin-top:12px"><b>A sound investment:</b> proven equipment, combined for Puerto Rico’s grid and built in gated stages.</p>
+<p class="foot">Sources: the grid operators and suppliers named above; AEMO (South Australia); CTC Global (ACCC).</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>Read the table row by row against the model. Ultranet is the closest match: Germany’s first hybrid line, carrying AC and DC on the same existing pylons; its DC circuit was first energized in December 2026 and is in phased commissioning, so it is the newest precedent and worth following closely. Caprivi has run DC on a long overhead line between very weak grids since 2010 and can supply an islanded region. Estlink 1 gives Estonia black-start capability from a converter. Shetland is an island connected by a multi-terminal DC system since 2024. INELFE has run two 1,000 MW voltage-source converter links between France and Spain since 2015. South Australia’s four high-inertia condensers were installed in 2021 for exactly our purpose, system strength for converter-based resources, and Ireland’s Moneypoint unit carries a flywheel of about 4,000 MW·s. Terna began its condenser program in 2014: the first 250 MVA unit was connected to the Sardinian grid on September 28, 2014, and the fleet from Ansaldo Energia has grown since, with newer units using flywheels in a vacuum chamber. HTLS conductor has been installed on more than 1,600 projects in over 70 countries. The novel part is putting them together on Puerto Rico’s grid, which is why the plan is staged and gated.</aside>
+</section>
+
+<section id="summary">
+<p class="eyebrow">THE PLAN ON ONE PAGE</p>
+<h2>Four half-tower DC links across and along the boundary, on a strengthened north-east</h2>
+<div class="row">
+<div class="col" style="width:640px;gap:26px">
+<p class="lead" style="margin:0">Today the north-east depends on AC ties that trip together when the island splits. The metro units alone cannot hold frequency, so the north-east goes dark.</p>
+<p class="lead" style="margin:0">DC circuits on existing towers give the operator paths that can be steered, held through a split and used to restart the north-east from the south.</p>
+<p class="lead" style="margin:0">It costs about $2.24 billion in four stages. Stage 3 is optional and earns its keep only as new southern generation arrives.</p>
+</div>
+<div class="tiles" style="flex:1">
+<div class="tile anim" style="--i:0"><p class="big">4 links</p><p class="small">414 MW each on existing towers: Aguirre–Aguas Buenas, AES–Sabana Llana, Costa Sur–Manatí, Costa Sur–Aguirre</p></div>
+<div class="tile teal anim" style="--i:1"><p class="big">2,016 MW</p><p class="small">north-east load kept on after a peak-hour island split; 1,691 MW on a low-availability day</p></div>
+<div class="tile gold anim" style="--i:2"><p class="big">1,200 MW</p><p class="small">north-east load the converters can restart from the south</p></div>
+<div class="tile plum anim" style="--i:3"><p class="big">0</p><p class="small">overloads on a low-availability day after any single line outage (index 30 today)</p></div>
+</div>
+</div>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>Four numbers carry the story. The first is the scope: four existing corridors, each with one DC circuit. The next two are the resilience gains. The last is the everyday reliability test: on a low-availability day, no line or transformer overloads when any single line trips.</aside>
+</section>
+
+<section id="why" class="withfoot">
+<p class="eyebrow">WHY FLEXIBILITY IS NEEDED</p>
+<h2>When the island splits today, the north-east goes dark; with the DC links it stays on</h2>
+<div class="row" style="align-items:center">
+<div class="bars">
+<p class="small" style="margin:0 0 -6px 0"><b>North-east load kept on after a peak-hour island split</b> (of 2,016 MW)</p>
+<div class="hb anim" style="--i:0"><p class="lab">Today</p><div class="fill" style="width:14px;background:#B8441C;padding-right:0"></div><p class="small"><b>Blackout</b></p></div>
+<div class="hb anim" style="--i:1"><p class="lab">Stage 0: condensers and Bayamón bank</p><div class="fill" style="width:261px;background:#5F6B6A"><p>821 MW</p></div><p class="small">heavy load shedding</p></div>
+<div class="hb anim" style="--i:2"><p class="lab">Stage 1: two DC links</p><div class="fill" style="width:530px;background:#2A8C82"><p>1,669 MW</p></div></div>
+<div class="hb anim" style="--i:3"><p class="lab">Stages 2 and 3: four DC links</p><div class="fill" style="width:640px;background:#0F3D3E"><p>2,016 MW</p></div><p class="small" style="white-space:nowrap">all of it</p></div>
+</div>
+<div class="col" style="width:540px;gap:22px">
+<p class="lead" style="margin:0">About 63% of the island’s electricity is used in the north-east, and it relies on AC ties that open together when the grid separates.</p>
+<div class="tile" style="padding:20px 26px"><p class="small"><b>Two island-wide blackouts in under four months:</b> New Year’s Eve 2024 and April 16, 2025, when 1.4 million customers lost power.</p></div>
+<div class="tile gold" style="padding:20px 26px"><p class="small"><b>Each day without power costs the economy about $230 million</b> (Governor, April 2025); LBNL puts a one-day island-wide outage at about $1 billion to customers.</p></div>
+</div>
+</div>
+<p class="foot">Island split at the sector boundary at the 3,200 MW summer peak; frequency held at or above 58.5 Hz with fast load shedding. Sources: AP/NBC News reporting, April 2025; LBNL, Estimates of the Economic Impacts of Long-Duration, Widespread Power Disruptions in Puerto Rico, 2025.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>The grey bar is what the condensers alone achieve: their inertia lets the protection scheme save part of the north-east by shedding most of its load at once. The DC links are what turn a split into a non-event: with all four, the whole north-east stays on at peak, and about 1,690 MW on a low-availability day.</aside>
+</section>
+
+<section id="map" class="paper">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px">
+<div style="width:820px"><p class="eyebrow">WHAT WE PROPOSE, ON THE MAP · CASE SCORED 85</p><h2>Four existing corridors carry one DC circuit each, beside an upgraded AC circuit</h2></div>
+<div class="legend" style="width:840px"><div class="li"><div class="sw" style="background:#8C9595"></div><p>Existing 230 kV line</p></div><div class="li"><div class="sw" style="background:#2A8C82"></div><p>AC circuit that stays, HTLS</p></div><div class="li"><div class="sw" style="background:#E4572E"></div><p>DC circuit, other half of tower</p></div><div class="li"><div class="sw" style="background:#5E8C3A"></div><p>Sector boundary</p></div><div class="li"><div class="dot" style="background:#E4572E"></div><p>Converter station (8)</p></div><div class="li"><div class="dot" style="background:#D99A1E;border-radius:11px"></div><p>Synchronous condenser (4)</p></div><div class="li"><div class="dot" style="background:#6B4E9B"></div><p>Second Bayamón transformer</p></div></div>
+</div>
+<div class="map"><svg style="position:absolute;left:0;top:0" width="1600" height="640" viewBox="0 0 1600 640" aria-label="Schematic map of Puerto Rico showing the existing 230 kV network, the four half-tower DC links (Costa Sur–Manatí, Aguirre–Aguas Buenas, AES–Sabana Llana, Costa Sur–Aguirre) with their converter stations, the synchronous condensers at Bayamón and Sabana Llana, and the sector boundary"><path d="M114 30 L171 20 L313 50 L456 50 L551 60 L694 55 L788 50 L931 60 L1026 70 L1093 75 L1121 90 L1150 70 L1226 90 L1330 110 L1454 160 L1548 170 L1587 220 L1577 270 L1501 330 L1435 410 L1406 480 L1378 530 L1311 560 L1216 580 L1073 600 L979 605 L836 590 L722 560 L627 565 L522 550 L409 585 L285 585 L123 600 L67 550 L95 440 L86 340 L10 240 L57 170 L114 90 Z" fill="#DCE7E2" stroke="#A9BDB5" stroke-width="2"/><path d="M551 40 L570 190 L694 420 L1359 550" fill="none" stroke="#5E8C3A" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round"/><path d="M138 335 L551 72" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M138 335 L499 539" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M551 72 L499 539" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M551 72 L752 108" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M752 108 L1075 148" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M499 539 L632 530" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M1075 148 L1121 278" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M1121 278 L1205 142" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M996 588 L1073 598" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M1205 142 L1330 490" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M499 539 L489 560" stroke="#8C9595" stroke-width="3" fill="none"/><path d="M494 536 L747 105" stroke="#2A8C82" stroke-width="5" fill="none"/><path d="M505 543 L758 112" stroke="#E4572E" stroke-width="7" stroke-dasharray="16 9" fill="none"/><path d="M990 586 L1115 276" stroke="#2A8C82" stroke-width="5" fill="none"/><path d="M1002 591 L1127 281" stroke="#E4572E" stroke-width="7" stroke-dasharray="16 9" fill="none"/><path d="M1067 596 L1199 140" stroke="#2A8C82" stroke-width="5" fill="none"/><path d="M1080 600 L1212 144" stroke="#E4572E" stroke-width="7" stroke-dasharray="16 9" fill="none"/><path d="M500 533 L997 582" stroke="#2A8C82" stroke-width="5" fill="none"/><path d="M498 546 L995 595" stroke="#E4572E" stroke-width="7" stroke-dasharray="16 9" fill="none"/><circle cx="138" cy="335" r="9" fill="#0F3D3E"/><circle cx="551" cy="72" r="9" fill="#0F3D3E"/><circle cx="499" cy="539" r="9" fill="#0F3D3E"/><circle cx="752" cy="108" r="9" fill="#0F3D3E"/><circle cx="1075" cy="148" r="9" fill="#0F3D3E"/><circle cx="1121" cy="278" r="9" fill="#0F3D3E"/><circle cx="996" cy="588" r="9" fill="#0F3D3E"/><circle cx="1205" cy="142" r="9" fill="#0F3D3E"/><circle cx="1330" cy="490" r="9" fill="#0F3D3E"/><circle cx="632" cy="530" r="9" fill="#0F3D3E"/><circle cx="1073" cy="598" r="9" fill="#0F3D3E"/><circle cx="489" cy="560" r="9" fill="#0F3D3E"/><rect x="469" y="527" width="20" height="20" rx="3" fill="#E4572E" stroke="#0F3D3E" stroke-width="2"/><rect x="507" y="503" width="20" height="20" rx="3" fill="#E4572E" stroke="#0F3D3E" stroke-width="2"/><rect x="766" y="116" width="20" height="20" rx="3" fill="#E4572E" stroke="#0F3D3E" stroke-width="2"/><rect x="962" y="558" width="20" height="20" rx="3" fill="#E4572E" stroke="#0F3D3E" stroke-width="2"/><rect x="1006" y="552" width="20" height="20" rx="3" fill="#E4572E" stroke="#0F3D3E" stroke-width="2"/><rect x="1137" y="274" width="20" height="20" rx="3" fill="#E4572E" stroke="#0F3D3E" stroke-width="2"/><rect x="1087" y="568" width="20" height="20" rx="3" fill="#E4572E" stroke="#0F3D3E" stroke-width="2"/><rect x="1171" y="150" width="20" height="20" rx="3" fill="#E4572E" stroke="#0F3D3E" stroke-width="2"/><circle cx="1035" cy="110" r="12" fill="#D99A1E" stroke="#0F3D3E" stroke-width="2"/><circle cx="1061" cy="104" r="12" fill="#D99A1E" stroke="#0F3D3E" stroke-width="2"/><circle cx="1219" cy="102" r="12" fill="#D99A1E" stroke="#0F3D3E" stroke-width="2"/><circle cx="1245" cy="108" r="12" fill="#D99A1E" stroke="#0F3D3E" stroke-width="2"/><path d="M1023 152 L1035 164 L1023 176 L1011 164 Z" fill="#6B4E9B" stroke="#F6F4EF" stroke-width="2"/></svg><p class="lbl " style="left:160px;top:322px;width:180px">Mayagüez</p><p class="lbl r" style="left:330px;top:22px;width:205px">Cambalache</p><p class="lbl " style="left:775px;top:56px;width:120px">Manatí</p><p class="lbl r" style="left:690px;top:160px;width:330px">Bayamón<br><span style="font-weight:400">2nd bank, 2 × 250 MVA condensers</span></p><p class="lbl " style="left:1250px;top:150px;width:300px">Sabana Llana<br><span style="font-weight:400">2 × 250 MVA condensers</span></p><p class="lbl r" style="left:880px;top:262px;width:215px">Aguas Buenas</p><p class="lbl q" style="left:1348px;top:474px;width:150px">Yabucoa</p><p class="lbl r" style="left:280px;top:490px;width:200px">Costa Sur</p><p class="lbl r q" style="left:290px;top:570px;width:180px">EcoEléctrica</p><p class="lbl q" style="left:600px;top:492px;width:110px">Ponce</p><p class="lbl r" style="left:820px;top:600px;width:160px">Aguirre</p><p class="lbl " style="left:1100px;top:600px;width:80px">AES</p><p class="lbl dc r" style="left:330px;top:240px;width:250px">50200-1 · Stage 2<br><span style="font-weight:400">Costa Sur–Manatí</span></p><p class="lbl dc r" style="left:880px;top:400px;width:150px">50900S<br>Stage 1</p><p class="lbl dc" style="left:1185px;top:330px;width:150px">50700b<br>Stage 1</p><p class="lbl dc" style="left:640px;top:574px;width:150px">50300<br>Stage 3</p><p class="lbl zone" style="left:80px;top:440px;width:250px">SOUTH-WEST</p><p class="lbl zone" style="left:1290px;top:212px;width:250px">NORTH-EAST</p></div>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>Read the map from the south coast up. Each pair of lines is one existing tower route: the teal line is the AC circuit that stays, re-wired with HTLS conductor, and the dashed coral line is the DC circuit on the other half of the same towers. Coral squares are the eight converter stations; Costa Sur and Aguirre each host two. Gold circles are the four synchronous condensers, two at Bayamón and two at Sabana Llana, and the purple diamond is the second Bayamón transformer. Three links cross the dotted green boundary into the north-east; the fourth, Costa Sur–Aguirre, runs along the south coast and gives future southern generation and solar a controllable path. The map is a schematic: lines are drawn straight between substations.</aside>
+</section>
+
+<section id="conversions">
+<p class="eyebrow">CONVERSIONS · WHAT EACH TOWER ROUTE BECOMES</p>
+<h2>Half of each tower goes DC; the other half stays AC with new HTLS wire</h2>
+<table class="t">
+<tr><th style="width:9%">Circuit</th><th style="width:17%">Route</th><th style="width:6%">km</th><th style="width:22%">AC half that stays</th><th style="width:24%">DC half</th><th style="width:13%">Converters</th><th>Stage</th></tr>
+<tr><td class="tag">50900S</td><td>Aguirre–Aguas Buenas</td><td>50</td><td>Parallel circuit 51000S, re-wired HTLS</td><td>Existing circuit converted, 414 MW</td><td>Aguirre, Aguas Buenas</td><td>1</td></tr>
+<tr><td class="tag">50700b</td><td>AES–Sabana Llana</td><td>71</td><td>Existing circuit, re-wired HTLS</td><td>New circuit on the tower’s other half, 414 MW</td><td>AES, Sabana Llana</td><td>1</td></tr>
+<tr><td class="tag">50200-1</td><td>Costa Sur–Manatí</td><td>75</td><td>Existing circuit, re-wired HTLS</td><td>New circuit on the tower’s other half, 414 MW</td><td>Costa Sur, Manatí</td><td>2</td></tr>
+<tr><td class="tag">50300</td><td>Costa Sur–Aguirre</td><td>64</td><td>Existing circuit, re-wired HTLS</td><td>New circuit on the tower’s other half, 414 MW</td><td>Costa Sur, Aguirre</td><td>3, optional</td></tr>
+<tr style="font-weight:600"><td>Total</td><td></td><td>260</td><td>260 km of HTLS</td><td>1,656 MW of DC</td><td>8 stations</td><td></td></tr>
+</table>
+<div class="row" style="gap:28px;margin-top:32px;flex:0">
+<div class="tile" style="flex:1"><h3>The AC half earns its place</h3><p class="small">Re-wired with HTLS it carries about 800 MVA, gives the converters a strong grid and backs them up if one trips. Converting it too would cost about $0.95 B more (page 16).</p></div>
+<div class="tile teal" style="flex:1"><h3>DC at ±188 kV on today’s insulators</h3><p class="small">Two conductors as poles, the third as metallic return. About 414 MW per circuit; 506 MW with longer DC insulators at ±230 kV.</p></div>
+<div class="tile gold" style="flex:1"><h3>One check before design</h3><p class="small">Only Aguirre–Aguas Buenas is a known two-circuit corridor. The other three need a tower survey to confirm room for a second circuit.</p></div>
+</div>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>The AC half is never removed: it is re-conductored with HTLS so it carries about twice the current, which is what keeps every outage case secure. On Aguirre–Aguas Buenas the two existing circuits share the towers, so one is simply converted. On the other three routes a DC circuit is strung on the other half of the tower, which only works where the towers were built for two circuits; that is the first item for the tower survey.</aside>
+</section>
+
+<section id="htls" class="paper">
+<p class="eyebrow">KEY TERM IN DEPTH · HTLS CONDUCTOR</p>
+<h2>HTLS: new wire on the same towers that carries almost twice the power</h2>
+<div class="row" style="gap:56px;margin-top:36px">
+<div class="col" style="width:760px;gap:22px">
+<h3>What one AC circuit can carry</h3>
+<div class="bars" style="width:760px;gap:22px;margin-top:0">
+<div class="hb anim" style="--i:0"><p class="lab" style="width:230px">Today’s wire (ACSR)</p><div class="fill" style="width:268px;background:#5F6B6A"><p>≈ 438 MVA</p></div></div>
+<div class="hb anim" style="--i:1"><p class="lab" style="width:230px">HTLS wire</p><div class="fill" style="width:490px;background:#2A8C82"><p>≈ 800 MVA</p></div></div>
+</div>
+<p class="small">1.1 kA today, 2.0 kA with HTLS, on the same 230 kV circuit.</p>
+<div class="tile teal anim" style="--i:2"><h3>How it works</h3><p class="small">HTLS means “high-temperature, low-sag”. The wire has a core of carbon composite or special steel, so it can run much hotter, up to 150–200 °C, without stretching and sagging toward the ground. Running hotter means carrying more current. It weighs about the same as today’s wire, so it usually hangs on the existing towers.</p></div>
+</div>
+<div style="flex:1">
+<table class="t" style="margin-top:0">
+<tr><th style="width:34%">In this study</th><th>What it entails</th></tr>
+<tr><td class="tag">Where</td><td>The AC circuit that stays on all four corridors</td></tr>
+<tr><td class="tag">How much</td><td>260 km of circuit</td></tr>
+<tr><td class="tag">Cost</td><td>≈ $1.3 M per km in Puerto Rico; ≈ $338 M in all</td></tr>
+<tr><td class="tag">The work</td><td>Re-string the wire; new clamps and fittings; check each tower and its clearances</td></tr>
+<tr><td class="tag">Service</td><td>One circuit at a time; the corridor stays in service</td></tr>
+<tr><td class="tag">Why here</td><td>Keeps every outage case secure and carries the flow if a converter trips</td></tr>
+<tr><td class="tag">Trade-offs</td><td>Costlier wire; more losses when run hot; older towers must be checked first</td></tr>
+</table>
+</div>
+</div>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>HTLS is the least glamorous part of the package and one of the most important. Each converted corridor keeps one AC circuit, and that circuit has to be strong enough to carry the corridor’s flow on its own when something trips. Re-stringing it with high-temperature, low-sag wire nearly doubles what it can carry without new towers or new rights-of-way. Common types are ACCC (carbon composite core), ACCR (aluminum composite core) and ACSS (annealed aluminum on steel); the choice comes after the tower survey. Costs are planning allowances in Puerto Rico prices.</aside>
+</section>
+
+<section id="equipment">
+<p class="eyebrow">ADDITIONS AND UPGRADES · EQUIPMENT</p>
+<h2>Eight converter stations, four condensers, one transformer, 260 km of new wire</h2>
+<table class="t">
+<tr><th style="width:5%">#</th><th style="width:40%">Item</th><th style="width:31%">Size</th><th style="width:12%">$ M, PR</th><th>Stage</th></tr>
+<tr><td>E1</td><td>Second Bayamón 230/115 kV transformer</td><td>450 MVA</td><td>20</td><td>0</td></tr>
+<tr><td>E2</td><td>Synchronous condensers, rigidly coupled vacuum flywheels</td><td>4 × 250 MVA: 2 Bayamón, 2 Sabana Llana</td><td>440</td><td>0</td></tr>
+<tr><td>E3</td><td>Converter stations, Aguirre and Aguas Buenas (50900S)</td><td>2 × 414 MW, grid-forming</td><td>323</td><td>1</td></tr>
+<tr><td>E4</td><td>Converter stations, AES and Sabana Llana (50700b)</td><td>2 × 414 MW, grid-forming</td><td>323</td><td>1</td></tr>
+<tr><td>E5</td><td>Converter stations, Costa Sur and Manatí (50200-1)</td><td>2 × 414 MW, grid-forming</td><td>323</td><td>2</td></tr>
+<tr><td>E6</td><td>Converter stations, Costa Sur and Aguirre (50300)</td><td>2 × 414 MW, grid-forming</td><td>323</td><td>3</td></tr>
+<tr><td>E7</td><td>HTLS re-conductoring of the AC circuits that stay</td><td>260 km, 1.1 → 2.0 kA</td><td>338</td><td>1–3</td></tr>
+<tr><td>E8</td><td>DC conductor and insulators</td><td>50 km converted, 210 km new</td><td>146</td><td>1–3</td></tr>
+<tr style="font-weight:600"><td></td><td>Total</td><td></td><td>2,237</td><td></td></tr>
+</table>
+<p class="small" style="margin-top:22px">Puerto Rico prices: mainland or European basis × 1.3. Converters at $300/kW per station, the top of the $150–300 million per GW range; condensers from Terna’s 2025 order with Ansaldo Energia and Hitachi Energy, plus a vacuum-flywheel allowance.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>Ordered by stage. The converters are the largest item, more than half the total, and the main swing in cost: at $150/kW per station, the four links would cost about $650 million less. The condensers and the Bayamón transformer come first because the converters need their fault current and inertia, and because the transformer is the binding limit in the north-east today.</aside>
+</section>
+
+<section id="strength">
+<p class="eyebrow">ADDITIONS · GRID STRENGTH FOR THE CONVERTERS</p>
+<h2>Without condensers the converters would face a weak or dead grid after a split</h2>
+<div class="row" style="margin-top:24px;gap:44px">
+<div style="width:1040px">
+<table class="t" style="margin-top:0">
+<tr><th style="width:34%">Short-circuit ratio, single / multi-infeed</th><th>Sabana Llana</th><th>Aguas Buenas</th><th>Manatí</th></tr>
+<tr><td>Intact grid, metro units 325 MW</td><td>11.3 / 5.2</td><td>12.1 / 5.6</td><td>10.7 / 5.6</td></tr>
+<tr><td>After a split, no condensers</td><td class="bad">3.0 / 1.1 weak</td><td class="bad">2.9 / 1.1 weak</td><td class="bad">2.3 / 0.8 weak</td></tr>
+<tr><td>Metro units off or restart, no condensers</td><td class="bad">0 / 0 none</td><td class="bad">0 / 0 none</td><td class="bad">0 / 0 none</td></tr>
+<tr><td>After a split, with condensers</td><td class="good">12.4 / 6.3</td><td class="good">10.4 / 4.8</td><td class="good">5.6 / 2.4</td></tr>
+<tr><td>Restart, with condensers</td><td class="good">10.2 / 4.9</td><td class="good">8.7 / 3.9</td><td class="good">5.0 / 2.1</td></tr>
+<tr><td>Restart, one condenser out</td><td class="good">7.2 / 3.2</td><td class="good">7.0 / 2.9</td><td class="good">4.2 / 1.6</td></tr>
+</table>
+<p class="small" style="margin-top:18px">Below 3 is weak, below 2 very weak; the multi-infeed ratio counts the three converters feeding one island, with 1.5 as the screen’s minimum.</p>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<div class="tile gold"><h3>4 × 250 MVA condensers</h3><p class="small">Two at Bayamón, two at Sabana Llana; +1,000 / −600 MVAr; still strong with any one unit out</p></div>
+<div class="tile gold"><h3>Vacuum flywheels</h3><p class="small">About 4,000 MW·s per unit, about 16,000 in all, 13 times the metro units’ inertia on a stress day</p></div>
+<div class="tile plum"><h3>A given in every case</h3><p class="small">Like the Bayamón transformer, not scored: every package needs them</p></div>
+</div>
+</div>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>The short-circuit ratio is the grid’s strength at a converter’s connection, divided by the converter’s rating. With the grid intact the three north-east terminals are strong. After an island split they are weak, and with the metro units off, as in any restart from dark, there is no fault current at all: the converters would have to hold the island alone and protection would have nothing to see. The four condensers keep every terminal strong in every state, even with one unit out. Manatí stays the weakest because it is farthest from both condenser sites.</aside>
+</section>
+
+<section id="roadmap">
+<p class="eyebrow">ROADMAP · STAGE 0 TO STAGE 3, SEVEN YEARS</p>
+<h2>Strength first, then two links, then the west, then the optional southern path</h2>
+<div class="gantt" style="row-gap:5px"><p class="gh" style="grid-column:1;text-align:left">Workstream</p><p class="gh">Yr 1</p><p class="gh">2</p><p class="gh">3</p><p class="gh">4</p><p class="gh">5</p><p class="gh">6</p><p class="gh">7</p><p class="gh">8</p><p class="gl grp" style="grid-column:1 / 10">Stage 0 · north-east strength</p><p class="gl" style="grid-column:1">Second Bayamón transformer</p><div class="bar b-0" style="grid-column:2 / 4"><p>18–24 mo lead</p></div><p class="gl" style="grid-column:1">Synchronous condensers, 4 × 250 MVA</p><div class="bar b-0" style="grid-column:2 / 5"><p>Order · build · commission</p></div><p class="gl grp" style="grid-column:1 / 10">Stage 1 · two boundary links</p><p class="gl" style="grid-column:1">Tower survey, DC insulation, permits</p><div class="bar b-3" style="grid-column:2 / 4"><p>Surveys</p></div><p class="gl" style="grid-column:1">Aguirre–Aguas Buenas (50900S)</p><div class="bar b-1" style="grid-column:3 / 7"><p>Converters 24–36 mo · HTLS</p></div><p class="gl" style="grid-column:1">AES–Sabana Llana (50700b)</p><div class="bar b-1" style="grid-column:3 / 7"><p>Converters · DC circuit · HTLS</p></div><p class="gl grp" style="grid-column:1 / 10">Stage 2 · western boundary link</p><p class="gl" style="grid-column:1">Costa Sur–Manatí (50200-1)</p><div class="bar b-2" style="grid-column:4 / 8"><p>Converters · DC circuit · HTLS</p></div><p class="gl grp" style="grid-column:1 / 10">Stage 3 · optional southern path</p><p class="gl" style="grid-column:1">Costa Sur–Aguirre (50300)</p><div class="bar b-3" style="grid-column:5 / 9"><p>Only if southern generation is committed</p></div><p class="gl" style="grid-column:1">Dynamic study, split and restart scheme</p><div class="bar b-dc" style="grid-column:2 / 5"><p>EMT study · protection</p></div><p class="gl" style="grid-column:1;font-weight:600">Stage gates</p><div class="gate" style="grid-column:4 / 5"><p>G0</p></div><div class="gate" style="grid-column:6 / 7"><p>G1</p></div><div class="gate" style="grid-column:7 / 8"><p>G2</p></div><div class="gate" style="grid-column:8 / 9"><p>G3</p></div></div>
+<p class="small" style="margin-top:14px">In service: Stage 0 end of year 3 · Stage 1 end of year 5 · Stage 2 end of year 6 · Stage 3 end of year 7. Cumulative cost ≈ $0.46 B, $1.32 B, $1.79 B, $2.24 B.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>Years count from the start of the program. Converter stations have 24–36 month lead times, so their slots are reserved in year 1 and the tower survey and permits run in parallel. Stage 0 comes first because the converters need the condensers’ grid strength and because the Bayamón transformer is today’s binding limit. Stage 3, Costa Sur–Aguirre, is shown dotted in the plan: it should be ordered only when new southern generation or large solar is committed, because that is where its value lies.</aside>
+</section>
+
+<section id="gates">
+<p class="eyebrow">STAGE GATES · WHAT MUST BE TRUE</p>
+<h2>No stage goes ahead until the one before it passes its test</h2>
+<table class="t">
+<tr><th style="width:10%">Gate</th><th style="width:12%">When</th><th style="width:33%">Must be in service</th><th>Test that must pass</th></tr>
+<tr><td class="tag">G0</td><td>End of year 3</td><td>Second Bayamón transformer; four condensers; dynamic (EMT) study finished</td><td>Short-circuit ratio ≥ 3 and multi-infeed ≥ 1.5 at all three north-east converter buses with the metro units off and one condenser out</td></tr>
+<tr><td class="tag">G1</td><td>End of year 5</td><td>Aguirre–Aguas Buenas and AES–Sabana Llana links; HTLS on both AC halves</td><td>No overload on a low-availability day for any single outage; AES exit secure; split drill keeps ≥ 1,600 MW on at peak; 900 MW restarted from the south</td></tr>
+<tr><td class="tag">G2</td><td>End of year 6</td><td>Costa Sur–Manatí link</td><td>The whole north-east kept after a peak split, ≥ 1,650 MW on a low-availability day; 1,200 MW restarted from the south</td></tr>
+<tr><td class="tag">G3</td><td>End of year 7, optional</td><td>Costa Sur–Aguirre link</td><td>Ordered only once new southern generation or large solar is committed that needs a controllable path (suggested: about 500 MW or more)</td></tr>
+</table>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>The gates protect against building a converter before the grid can host it and against spending on Stage 3 before its benefit exists. The split and restart drills would be staged with the grid operator under controlled conditions. The G3 threshold is a suggestion for discussion, not a study result.</aside>
+</section>
+
+<section id="testing">
+<p class="eyebrow">HOW THE PLAN WAS TESTED</p>
+<h2>We simulated the hardest days, tripped every line one at a time, and split the island</h2>
+<table class="t">
+<tr><th style="width:38%">Test</th><th style="width:31%">Today + Bayamón bank + condensers</th><th>With the four DC links</th></tr>
+<tr><td>Low-availability day, any one line out</td><td class="bad">Overloads: index 30, worst line 111%</td><td class="good">No overloads: worst line 71%</td></tr>
+<tr><td>North-east load carried, every outage secure</td><td>2,369 MW</td><td class="good">3,175 MW (+806)</td></tr>
+<tr><td>Island split at peak</td><td class="bad">821 MW kept, rest shed</td><td class="good">2,016 MW kept, none shed</td></tr>
+<tr><td>Island split on a low-availability day</td><td class="bad">415 MW kept</td><td class="good">1,691 MW kept</td></tr>
+<tr><td>Restart from the south</td><td class="bad">None</td><td class="good">1,200 MW</td></tr>
+<tr><td>New southern generation, every outage secure</td><td>234 MW</td><td class="good">844 MW</td></tr>
+<tr><td>AES exit, one of its two lines out</td><td class="bad">Other line at 102%</td><td class="good">Secure</td></tr>
+<tr><td>Lowest voltage, low-availability day</td><td>0.978 pu</td><td>0.979 pu</td></tr>
+<tr><td>Losses at peak</td><td>28.6 MW</td><td>+13.8 MW</td></tr>
+</table>
+<p class="small" style="margin-top:18px">Frequency held at or above 58.5 Hz in every split case, with fast load shedding where shown. Fault clearing and converter controls need the dynamic (EMT) study at Gate 0.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>Three kinds of test. First, the everyday N-1 test on a low-availability day: every 230 kV line and 115 kV tie switched out one at a time, with the DC setpoints re-optimized after each. Second, an island split: all AC ties across the sector boundary open at once, and a frequency model checks how much load must be shed to stay above 58.5 Hz. Third, a short-circuit screen of grid strength at each converter. The reference already includes the condensers and the Bayamón transformer, so the right-hand column shows what the DC links themselves add.</aside>
+</section>
+
+<section id="halftower">
+<p class="eyebrow">WHY HALF-TOWER DC</p>
+<h2>Half-tower DC gives the control of a new HVDC line on towers that already exist</h2>
+<table class="t">
+<tr><th style="width:20%">Measure</th><th style="width:19%">All-AC fixes: HTLS, STATCOMs</th><th style="width:19%">Full-tower DC</th><th style="width:20%">New underground HVDC cable</th><th>Half-tower DC (chosen)</th></tr>
+<tr><td>Route</td><td>Existing</td><td>Existing</td><td>107 km new, highway median</td><td class="good">Existing, four corridors</td></tr>
+<tr><td>Grid operator</td><td>Accepts</td><td class="bad">Will not accept: AC path lost</td><td>Accepts</td><td class="good">AC circuit kept on every route</td></tr>
+<tr><td>Island split</td><td class="bad">North-east blacks out</td><td>Survives</td><td>Survives on one 700 MW path</td><td class="good">Survives on four paths</td></tr>
+<tr><td>Restart from the south</td><td class="bad">No</td><td>Yes</td><td>Yes</td><td class="good">Yes, 1,200 MW</td></tr>
+<tr><td>Power-flow control</td><td>None</td><td>Yes</td><td>Yes, one link</td><td class="good">Yes, four links</td></tr>
+<tr><td>Capital</td><td>Lowest</td><td>Similar converters</td><td>≈ $1.34 B for 700 MW</td><td>≈ $1.78 B links + $0.46 B strength</td></tr>
+<tr><td>Main risk</td><td>Does not solve resilience</td><td>Operator acceptance</td><td>Permits, civil works</td><td>Converters, controls, DC on old towers</td></tr>
+</table>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>All-AC upgrades are cheaper ways to raise north-east load limits, but they cannot keep the north-east on after a split or restart it from the south. A full-tower conversion would, but the grid operator will not accept losing the AC circuit. The first study’s underground cable is a single 700 MW path with long permitting. Half-tower DC reuses four existing corridors, keeps every AC tie, and gives the operator four controllable paths, at the price of more power electronics.</aside>
+</section>
+
+<section id="fulldc" class="withfoot">
+<p class="eyebrow">ADVISORY · WHY NOT CONVERT BOTH CIRCUITS TO DC</p>
+<h2>Converting both circuits pays more for less: half-tower DC already buys most of the benefit</h2>
+<div class="row" style="gap:24px;margin-top:24px;flex:0"><div class="tile  anim" style="--i:0;flex:1;min-width:0"><h3>Costs more</h3><p class="big" style="font-size:52px;margin-top:14px;white-space:nowrap">+$0.95 B</p><p class="small" style="margin-top:6px;font-weight:600">for the four corridors: ≈ $1.78 B becomes ≈ $2.73 B</p><p class="small" style="margin-top:14px">Converters are the expensive part, about $323 M per pair. Full DC doubles them (+$1.29 B) and saves only the HTLS wire ($0.34 B).</p></div><div class="tile teal anim" style="--i:1;flex:1;min-width:0"><h3>Carries less</h3><p class="big" style="font-size:52px;margin-top:14px;white-space:nowrap">1.2 → 0.83 GW</p><p class="small" style="margin-top:6px;font-weight:600">per corridor, on today’s conductors</p><p class="small" style="margin-top:14px">At ±188 kV each DC circuit carries about 414 MW. The AC circuit that stays, re-wired with HTLS, carries about 800 MW. More DC capacity needs HTLS and bigger converters too.</p></div><div class="tile gold anim" style="--i:2;flex:1;min-width:0"><h3>Weakens the grid</h3><p class="big" style="font-size:52px;margin-top:14px;white-space:nowrap">No AC backup</p><p class="small" style="margin-top:6px;font-weight:600">and less fault current at the converters</p><p class="small" style="margin-top:14px">The AC circuit gives the converters a strong voltage to lean on. Without it, grid strength falls and more condensers are needed; a converter trip leaves nothing to carry the flow.</p></div><div class="tile plum anim" style="--i:3;flex:1;min-width:0"><h3>Harder to build</h3><p class="big" style="font-size:52px;margin-top:14px;white-space:nowrap">Months out</p><p class="small" style="margin-top:6px;font-weight:600">of service for each whole corridor</p><p class="small" style="margin-top:14px">Half-tower work keeps one circuit energized. Full DC takes both out, needs twice the converters, each with a 24–36 month lead time, and the grid operator will not accept it.</p></div></div>
+<div class="anim" style="--i:4;margin-top:22px;background:#0F3D3E;border-radius:14px;padding:26px 32px;box-sizing:border-box;width:1664px">
+<p class="small" style="color:#E6EEEA"><b style="color:#F08A5D">What full DC would buy:</b> every megawatt steerable and a full firewall between the two halves of the island. The half-tower ring already gives most of that. Full DC pays only where a corridor must carry over 1 GW of firm, steerable power, such as Costa Sur–Aguirre once southern generation is committed.</p>
+</div>
+<p class="foot">Study cost basis in Puerto Rico prices (× 1.3); 1.1 kA conductors at ±188 kV DC, HTLS at 2.0 kA. Arithmetic on the model’s basis, not a load-flow run.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>This slide answers the obvious question: if DC is so useful, why not convert the whole tower? Four reasons. Cost: the converters are the expensive part, and doubling them adds far more than the HTLS wire saves. Capacity: on today’s conductors two DC circuits carry less than one DC circuit plus an HTLS-upgraded AC circuit. Grid strength: the AC circuit is what gives the converters a strong grid to work against, and it backs them up when one trips. Construction: half-tower work keeps the corridor in service; full DC takes it out for months, doubles the long-lead converter orders, and the grid operator will not accept it. Full DC is the right answer only for a corridor that must move more than about a gigawatt of firm, steerable power.</aside>
+</section>
+
+<section id="savings" class="withfoot">
+<p class="eyebrow">WHAT IT SAVES · CUSTOMERS AND THE ECONOMY</p>
+<h2>Most of the value is outage losses avoided; the rest is cheaper southern energy</h2>
+<div class="row" style="gap:44px;margin-top:22px;align-items:flex-start">
+<div class="col" style="width:620px;gap:14px">
+<table class="t" style="margin-top:0">
+<tr><th style="width:72%">A year with all four links, 2026 $</th><th>$ M/yr</th></tr>
+<tr><td>Island-split losses avoided</td><td>+221</td></tr>
+<tr><td>Faster restart from the south</td><td>+70</td></tr>
+<tr><td>Southern energy reaching the metro (half the saving)</td><td>+125</td></tr>
+<tr><td>Fewer shortage load sheds</td><td>+64</td></tr>
+<tr><td>O&amp;M, 1% of capital</td><td>−22</td></tr>
+<tr><td>Added losses, network and condensers</td><td>−24</td></tr>
+<tr style="font-weight:600" class="good"><td>Benefit before capital payments</td><td>≈ +434</td></tr>
+</table>
+<p class="small">Rises about 2% a year with prices and the economy.</p>
+</div>
+<div style="position:relative;width:1000px;height:560px"><svg style="position:absolute;left:0;top:0" width="1000" height="560" viewBox="0 0 1000 560" aria-label="Bar chart of the cumulative discounted position of the model with DOE financing and a GRIP grant, in billions of dollars, over program years 0 to 36: it falls to about minus 1.1 billion in year 5 while the stages are built, turns positive in year 10 and reaches about plus 3.9 billion by year 36"><line x1="96" x2="960" y1="457.3" y2="457.3" stroke="#D8E1DD" stroke-width="1"/><line x1="96" x2="960" y1="371.8" y2="371.8" stroke="#8C9595" stroke-width="2"/><line x1="96" x2="960" y1="286.4" y2="286.4" stroke="#D8E1DD" stroke-width="1"/><line x1="96" x2="960" y1="200.9" y2="200.9" stroke="#D8E1DD" stroke-width="1"/><line x1="96" x2="960" y1="115.5" y2="115.5" stroke="#D8E1DD" stroke-width="1"/><line x1="96" x2="960" y1="30.0" y2="30.0" stroke="#D8E1DD" stroke-width="1"/><rect x="99.0" y="371.8" width="17.4" height="0.0" fill="#2A8C82"/><rect x="122.4" y="371.8" width="17.4" height="18.3" fill="#B9C4C0"/><rect x="145.7" y="371.8" width="17.4" height="35.4" fill="#B9C4C0"/><rect x="169.1" y="371.8" width="17.4" height="58.2" fill="#B9C4C0"/><rect x="192.4" y="371.8" width="17.4" height="92.9" fill="#B9C4C0"/><rect x="215.8" y="371.8" width="17.4" height="97.8" fill="#B9C4C0"/><rect x="239.1" y="371.8" width="17.4" height="83.1" fill="#B9C4C0"/><rect x="262.5" y="371.8" width="17.4" height="56.9" fill="#B9C4C0"/><rect x="285.8" y="371.8" width="17.4" height="32.0" fill="#B9C4C0"/><rect x="309.2" y="371.8" width="17.4" height="8.2" fill="#B9C4C0"/><rect x="332.5" y="357.5" width="17.4" height="14.3" fill="#2A8C82"/><rect x="355.9" y="336.0" width="17.4" height="35.8" fill="#2A8C82"/><rect x="379.2" y="315.6" width="17.4" height="56.2" fill="#2A8C82"/><rect x="402.6" y="296.1" width="17.4" height="75.7" fill="#2A8C82"/><rect x="425.9" y="277.6" width="17.4" height="94.2" fill="#2A8C82"/><rect x="449.3" y="260.0" width="17.4" height="111.8" fill="#2A8C82"/><rect x="472.6" y="243.3" width="17.4" height="128.5" fill="#2A8C82"/><rect x="496.0" y="227.4" width="17.4" height="144.5" fill="#2A8C82"/><rect x="519.3" y="212.2" width="17.4" height="159.6" fill="#2A8C82"/><rect x="542.7" y="197.8" width="17.4" height="174.0" fill="#2A8C82"/><rect x="566.0" y="184.0" width="17.4" height="187.8" fill="#2A8C82"/><rect x="589.4" y="171.0" width="17.4" height="200.8" fill="#2A8C82"/><rect x="612.7" y="158.6" width="17.4" height="213.3" fill="#2A8C82"/><rect x="636.1" y="146.7" width="17.4" height="225.1" fill="#2A8C82"/><rect x="659.4" y="135.5" width="17.4" height="236.3" fill="#2A8C82"/><rect x="682.8" y="124.8" width="17.4" height="247.0" fill="#2A8C82"/><rect x="706.1" y="114.6" width="17.4" height="257.2" fill="#2A8C82"/><rect x="729.5" y="104.9" width="17.4" height="266.9" fill="#2A8C82"/><rect x="752.8" y="95.7" width="17.4" height="276.1" fill="#2A8C82"/><rect x="776.2" y="86.9" width="17.4" height="284.9" fill="#2A8C82"/><rect x="799.5" y="78.6" width="17.4" height="293.3" fill="#2A8C82"/><rect x="822.9" y="70.6" width="17.4" height="301.2" fill="#2A8C82"/><rect x="846.2" y="63.1" width="17.4" height="308.8" fill="#2A8C82"/><rect x="869.6" y="55.9" width="17.4" height="316.0" fill="#2A8C82"/><rect x="892.9" y="49.0" width="17.4" height="322.8" fill="#2A8C82"/><rect x="916.3" y="42.5" width="17.4" height="329.3" fill="#2A8C82"/><rect x="939.6" y="36.3" width="17.4" height="335.5" fill="#2A8C82"/><line x1="341.2" x2="341.2" y1="30" y2="500" stroke="#0F3D3E" stroke-width="2" stroke-dasharray="6 6"/></svg><p class="small" style="position:absolute;left:0;top:441px;width:80px;text-align:right;margin:0">−1</p><p class="small" style="position:absolute;left:0;top:356px;width:80px;text-align:right;margin:0">0</p><p class="small" style="position:absolute;left:0;top:270px;width:80px;text-align:right;margin:0">+1</p><p class="small" style="position:absolute;left:0;top:185px;width:80px;text-align:right;margin:0">+2</p><p class="small" style="position:absolute;left:0;top:99px;width:80px;text-align:right;margin:0">+3</p><p class="small" style="position:absolute;left:0;top:14px;width:80px;text-align:right;margin:0">+4</p><p class="small" style="position:absolute;left:78px;top:530px;width:60px;text-align:center;margin:0">0</p><p class="small" style="position:absolute;left:194px;top:530px;width:60px;text-align:center;margin:0">5</p><p class="small" style="position:absolute;left:311px;top:530px;width:60px;text-align:center;margin:0">10</p><p class="small" style="position:absolute;left:428px;top:530px;width:60px;text-align:center;margin:0">15</p><p class="small" style="position:absolute;left:545px;top:530px;width:60px;text-align:center;margin:0">20</p><p class="small" style="position:absolute;left:661px;top:530px;width:60px;text-align:center;margin:0">25</p><p class="small" style="position:absolute;left:778px;top:530px;width:60px;text-align:center;margin:0">30</p><p class="small" style="position:absolute;left:895px;top:530px;width:60px;text-align:center;margin:0">35</p><p class="small" style="position:absolute;left:353px;top:56px;width:420px;margin:0;font-weight:600;color:#0F3D3E">Discounted payback ≈ year 10</p><p class="small" style="position:absolute;left:96px;top:562px;width:860px;text-align:center;margin:0">Program year (stages in service years 3–7) · cumulative position discounted at 7.2%, $ B</p></div>
+</div>
+<p class="foot">Outage events: one island-wide event every 2 years, half of them ones a controlled split can contain, 1.5 days avoided; LBNL ≈ $1 B per island-wide outage day; north-east 63% of load. Energy: 40% capacity factor, $120/MWh cheaper than metro oil and diesel, half credited to the links. Load sheds: 40% of the first study’s $161 M/yr.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>These are expected values, not guarantees. Outage losses avoided are the costs customers and businesses no longer bear when the north-east stays on after a split, or is restarted from the south a day sooner: they do not show on the electricity bill, but they are real money. The southern-energy line credits the links with half of the saving when new southern generation or solar displaces metro oil and diesel; the other half belongs to the new plants. The chart counts construction spending, net of the GRIP grant, as it happens and every benefit from the year each stage enters service, discounted at the 7.2% blended cost of DOE-financed capital.</aside>
+</section>
+
+<section id="payback" class="withfoot">
+<p class="eyebrow">WHAT IT COSTS AND WHEN IT PAYS BACK · WITH FEDERAL FINANCING</p>
+<h2>With a DOE loan and a GRIP grant, the $2.24 billion pays back in about 10 years</h2>
+<div class="row" style="gap:48px;margin-top:22px">
+<div class="col" style="width:700px;gap:16px">
+<div class="row" style="gap:18px;align-items:flex-start;margin-top:0;flex:0">
+<div class="tile anim" style="--i:0;flex:1;min-width:0"><p class="big" style="white-space:nowrap;font-size:60px">≈ 5 yr</p><p class="small">simple payback on construction cost, at full benefits</p></div>
+<div class="tile teal anim" style="--i:1;flex:1;min-width:0"><p class="big" style="white-space:nowrap;font-size:60px">≈ 10 yr</p><p class="small">discounted at 7.2%, from program start</p></div>
+</div>
+<table class="t" style="margin-top:0">
+<tr><th style="width:72%">First full year, 2026 $</th><th>$ M</th></tr>
+<tr><td>Benefit before capital payments</td><td>+434</td></tr>
+<tr><td>Capital payments, DOE-financed</td><td>−170</td></tr>
+<tr style="font-weight:600" class="good"><td>Net to customers, outage losses counted</td><td>≈ +264</td></tr>
+<tr><td>On the bill alone, first year</td><td>≈ +0.5 ¢/kWh</td></tr>
+</table>
+</div>
+<div style="flex:1">
+<table class="t" style="margin-top:0">
+<tr><th style="width:44%">Capital, Puerto Rico (+30%)</th><th>Build $ M</th><th>Funded by</th><th>Paid / yr</th></tr>
+<tr><td>Converter stations, 8</td><td>1,292</td><td>DOE loan</td><td>106</td></tr>
+<tr><td>Synchronous condensers, 4</td><td>440</td><td>DOE loan</td><td>36</td></tr>
+<tr><td>HTLS, 260 km</td><td>338</td><td>½ GRIP grant</td><td>14</td></tr>
+<tr><td>DC conductor and insulators</td><td>146</td><td>DOE loan</td><td>12</td></tr>
+<tr><td>Second Bayamón transformer</td><td>20</td><td>DOE loan</td><td>2</td></tr>
+<tr style="font-weight:600"><td>Total</td><td>2,237</td><td></td><td>170</td></tr>
+</table>
+<table class="t" style="margin-top:16px">
+<tr><th style="width:56%">If…</th><th>Payback</th><th>Year-1 net</th></tr>
+<tr><td>No federal financing, 11.6%</td><td>12 yr</td><td>+165</td></tr>
+<tr><td>DOE loan, no GRIP grant</td><td>10 yr</td><td>+250</td></tr>
+<tr><td>Island-wide event once in 4 years</td><td>14 yr</td><td>+119</td></tr>
+<tr><td>Capital costs 20% more</td><td>11 yr</td><td>+230</td></tr>
+</table>
+</div>
+</div>
+<p class="foot">GRIP (SPARK) grant for half of the HTLS work, $169 M. DOE Energy Dominance Financing loan for 80% of the rest at Treasury + 0.375% (≈ 5.1%), 30 years; 20% equity at 15.6%; blended 7.2%. Both assumed, not awarded.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>This is the federal-financing case. Only two federal programs are counted: a GRIP grant, now offered as SPARK, which funds reconductoring and other advanced transmission upgrades with a 50% cost share, and a loan from DOE’s Office of Energy Dominance Financing, which lends at Treasury plus 0.375% for up to 30 years. FEMA, HUD and DOE’s Puerto Rico resilience funds are left out because they disburse too slowly. Two conditions matter. First, a DOE-financed project generally cannot also benefit from other federal funds, so the grant must pay for a separate component, here the HTLS re-conductoring, while the loan covers the converters, condensers, DC wire and transformer; counsel should confirm. Second, GRIP’s 2026 round has already been selected, so the grant depends on a future round. Without the grant, the payback stays at about 10 years; without any federal financing, it returns to about 12 years. With the cheaper capital, customers come out about $264 million a year ahead, and the first-year bill impact halves to about half a cent per kWh.</aside>
+</section>
+
+<section id="allocation" class="paper">
+<p class="eyebrow">WHERE THE MONEY GOES AND WHAT IT BUYS</p>
+<h2>Most of the capital buys control; most of the return is the lights staying on</h2>
+<div class="row" style="gap:56px;margin-top:30px">
+<div class="col" style="width:820px;gap:16px">
+<h3>Capital, $2.24 B</h3>
+<div class="stack anim" style="--i:0;height:64px"><div class="seg" style="width:57.78%;background:#E4572E"></div><div class="seg" style="width:19.68%;background:#D99A1E"></div><div class="seg" style="width:15.12%;background:#2A8C82"></div><div class="seg" style="width:6.53%;background:#1F6F86"></div><div class="seg" style="width:0.89%;background:#6B4E9B"></div></div>
+<div class="keyrow"><div class="li"><div class="dot" style="background:#E4572E"></div><p>Converters $1,292 M · 58%</p></div><div class="li"><div class="dot" style="background:#D99A1E"></div><p>Condensers $440 M · 20%</p></div><div class="li"><div class="dot" style="background:#2A8C82"></div><p>HTLS $338 M · 15%</p></div><div class="li"><div class="dot" style="background:#1F6F86"></div><p>DC wire $146 M · 7%</p></div><div class="li"><div class="dot" style="background:#6B4E9B"></div><p>Bayamón transformer $20 M · 1%</p></div></div>
+<h3 style="margin-top:18px">Yearly benefit per $100 M invested, by stage</h3>
+<div class="bars anim" style="--i:1;gap:14px;margin-top:4px;width:820px"><div class="hb"><p class="lab" style="width:470px;font-size:24px">Stage 0 · strength, $460 M</p><div class="fill" style="width:169px;background:#6B4E9B;padding-right:12px"><p style="font-size:24px">$13 M</p></div></div><div class="hb"><p class="lab" style="width:470px;font-size:24px">Stage 1 · two links, $860 M</p><div class="fill" style="width:364px;background:#2A8C82;padding-right:12px"><p style="font-size:24px">$28 M</p></div></div><div class="hb"><p class="lab" style="width:470px;font-size:24px">Stage 2 · Costa Sur–Manatí, $469 M</p><div class="fill" style="width:312px;background:#1F6F86;padding-right:12px"><p style="font-size:24px">$24 M</p></div></div><div class="hb"><p class="lab" style="width:470px;font-size:24px">Stage 3 · Costa Sur–Aguirre, $448 M</p><div class="fill" style="width:65px;background:#5F6B6A;padding-right:12px"><p style="font-size:24px">$5 M</p></div></div></div>
+<p class="small">Stage 3 returns least on today’s grid: its value is a steerable path for southern generation that is not yet committed.</p>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<h3>Yearly benefit, $480 M before running costs</h3>
+<div class="stack anim" style="--i:2;height:64px"><div class="seg" style="width:46.04%;background:#0F3D3E"></div><div class="seg" style="width:26.04%;background:#2A8C82"></div><div class="seg" style="width:14.58%;background:#D99A1E"></div><div class="seg" style="width:13.33%;background:#6B4E9B"></div></div><div class="keyrow"><div class="li"><div class="dot" style="background:#0F3D3E"></div><p>Split losses avoided $221 M</p></div><div class="li"><div class="dot" style="background:#2A8C82"></div><p>Southern energy $125 M</p></div><div class="li"><div class="dot" style="background:#D99A1E"></div><p>Faster restart $70 M</p></div><div class="li"><div class="dot" style="background:#6B4E9B"></div><p>Fewer load sheds $64 M</p></div></div>
+<div class="tiles" style="margin-top:14px">
+<div class="tile teal anim" style="--i:3"><p class="big" style="font-size:56px">+$264 M</p><p class="small">a year to customers, net of DOE-financed capital payments</p></div>
+<div class="tile anim" style="--i:4"><p class="big" style="font-size:56px">+$16.1 B</p><p class="small">to customers over the life, nominal</p></div>
+<div class="tile gold anim" style="--i:5"><p class="big" style="font-size:56px">$67 M</p><p class="small">a year of GDP output protected, ≈ $3.3 B over the life</p></div>
+<div class="tile plum anim" style="--i:6"><p class="big" style="font-size:56px">+0.5 ¢</p><p class="small">per kWh on the bill at most, before outage savings</p></div>
+</div>
+</div>
+</div>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>Read left to right. Almost 60% of the capital is converter stations: that is the price of control, restart and steering power. A fifth is condensers, which make the converters stable. Each stage’s bar shows what it returns per $100 million each year: Stage 1, the first two boundary links, is the best buy; Stage 3 is the weakest today and should wait for committed southern generation. On the right, nearly two-thirds of the benefit is outage losses avoided after splits and faster restarts. GDP output protected uses the Governor’s estimate of $230 million a day; the larger customer-loss figure uses LBNL’s survey-based estimate, which also counts households’ costs.</aside>
+</section>
+
+<section id="rates" class="withfoot">
+<p class="eyebrow">WHAT IT MEANS FOR RATEPAYERS · 35-YEAR PROGRAM, WITH FEDERAL FINANCING</p>
+<h2>About half a cent per kWh on the bill, worth 2 to 4 cents a kWh in outages avoided</h2>
+<div class="row" style="gap:40px;margin-top:20px;align-items:flex-start">
+<div style="position:relative;width:1000px;height:560px"><svg style="position:absolute;left:0;top:0" width="1000" height="560" viewBox="0 0 1000 560" aria-label="Line chart over program years 1 to 35 in cents per kWh, with DOE financing and a GRIP grant. Bill impact peaks at about plus 0.5 cents in year 7 and falls toward zero by year 32. Outage losses avoided are worth about minus 2.5 cents in year 7 and minus 4.1 cents by year 32. The net line is about minus 2.0 cents in year 7 and minus 4.0 cents by year 32."><line x1="90" x2="980" y1="64.0" y2="64.0" stroke="#D8E1DD" stroke-width="1"/><line x1="90" x2="980" y1="126.5" y2="126.5" stroke="#5F6B6A" stroke-width="2"/><line x1="90" x2="980" y1="188.9" y2="188.9" stroke="#D8E1DD" stroke-width="1"/><line x1="90" x2="980" y1="251.4" y2="251.4" stroke="#D8E1DD" stroke-width="1"/><line x1="90" x2="980" y1="313.8" y2="313.8" stroke="#D8E1DD" stroke-width="1"/><line x1="90" x2="980" y1="376.3" y2="376.3" stroke="#D8E1DD" stroke-width="1"/><line x1="90" x2="980" y1="438.8" y2="438.8" stroke="#D8E1DD" stroke-width="1"/><line x1="142.4" x2="142.4" y1="64.0" y2="470.0" stroke="#BFCBC6" stroke-width="1" stroke-dasharray="4 6"/><line x1="194.7" x2="194.7" y1="64.0" y2="470.0" stroke="#BFCBC6" stroke-width="1" stroke-dasharray="4 6"/><line x1="220.9" x2="220.9" y1="64.0" y2="470.0" stroke="#BFCBC6" stroke-width="1" stroke-dasharray="4 6"/><line x1="247.1" x2="247.1" y1="64.0" y2="470.0" stroke="#BFCBC6" stroke-width="1" stroke-dasharray="4 6"/><polygon points="90.0,126.5 90.0,126.5 116.2,126.5 142.4,136.1 168.5,136.6 194.7,214.7 220.9,251.9 247.1,252.4 273.2,256.3 299.4,260.2 325.6,264.1 351.8,268.2 377.9,272.3 404.1,276.6 430.3,280.9 456.5,285.2 482.6,289.7 508.8,294.3 535.0,299.0 561.2,303.7 587.4,308.5 613.5,313.5 639.7,318.5 665.9,323.7 692.1,329.0 718.2,334.3 744.4,339.8 770.6,345.3 796.8,351.0 822.9,356.8 849.1,362.7 875.3,368.7 901.5,374.9 927.6,395.7 953.8,402.0 980.0,433.2 980.0,126.5" fill="#0F3D3E" opacity="0.10"/><polyline points="90.0,126.5 116.2,126.5 142.4,157.9 168.5,158.5 194.7,232.1 220.9,267.8 247.1,283.1 273.2,286.2 299.4,289.4 325.6,292.6 351.8,295.9 377.9,299.3 404.1,302.8 430.3,306.4 456.5,309.9 482.6,313.6 508.8,317.3 535.0,321.2 561.2,325.0 587.4,329.0 613.5,333.1 639.7,337.2 665.9,341.5 692.1,345.7 718.2,350.1 744.4,354.6 770.6,359.1 796.8,363.8 822.9,368.6 849.1,373.4 875.3,378.3 901.5,383.4 927.6,388.5 953.8,393.7 980.0,399.1" fill="none" stroke="#D99A1E" stroke-width="4" stroke-dasharray="12 8" stroke-linejoin="round"/><polyline points="90.0,126.5 116.2,126.5 142.4,104.7 168.5,104.6 194.7,109.0 220.9,110.6 247.1,95.9 273.2,96.5 299.4,97.2 325.6,98.0 351.8,98.7 377.9,99.5 404.1,100.2 430.3,101.0 456.5,101.8 482.6,102.6 508.8,103.4 535.0,104.3 561.2,105.2 587.4,106.0 613.5,106.9 639.7,107.8 665.9,108.7 692.1,109.7 718.2,110.7 744.4,111.7 770.6,112.7 796.8,113.7 822.9,114.7 849.1,115.8 875.3,116.9 901.5,118.0 927.6,133.6 953.8,134.8 980.0,160.6" fill="none" stroke="#E4572E" stroke-width="4" stroke-linejoin="round"/><polyline points="90.0,126.5 116.2,126.5 142.4,136.1 168.5,136.6 194.7,214.7 220.9,251.9 247.1,252.4 273.2,256.3 299.4,260.2 325.6,264.1 351.8,268.2 377.9,272.3 404.1,276.6 430.3,280.9 456.5,285.2 482.6,289.7 508.8,294.3 535.0,299.0 561.2,303.7 587.4,308.5 613.5,313.5 639.7,318.5 665.9,323.7 692.1,329.0 718.2,334.3 744.4,339.8 770.6,345.3 796.8,351.0 822.9,356.8 849.1,362.7 875.3,368.7 901.5,374.9 927.6,395.7 953.8,402.0 980.0,433.2" fill="none" stroke="#0F3D3E" stroke-width="7" stroke-linejoin="round"/></svg><div class="keyrow" style="position:absolute;left:90px;top:0;width:900px"><div class="li"><div class="sw" style="background:#E4572E;height:6px"></div><p>Bill impact</p></div><div class="li"><div class="sw" style="background:#D99A1E;height:6px"></div><p>Outage losses avoided</p></div><div class="li"><div class="sw" style="background:#0F3D3E;height:10px"></div><p><b>Net to ratepayers</b></p></div></div><p class="small" style="position:absolute;left:0;top:48px;width:70px;text-align:right;margin:0">+1</p><p class="small" style="position:absolute;left:0;top:110px;width:70px;text-align:right;margin:0">0</p><p class="small" style="position:absolute;left:0;top:173px;width:70px;text-align:right;margin:0">−1</p><p class="small" style="position:absolute;left:0;top:235px;width:70px;text-align:right;margin:0">−2</p><p class="small" style="position:absolute;left:0;top:298px;width:70px;text-align:right;margin:0">−3</p><p class="small" style="position:absolute;left:0;top:360px;width:70px;text-align:right;margin:0">−4</p><p class="small" style="position:absolute;left:0;top:423px;width:70px;text-align:right;margin:0">−5</p><p class="small" style="position:absolute;left:60px;top:480px;width:60px;text-align:center;margin:0">1</p><p class="small" style="position:absolute;left:165px;top:480px;width:60px;text-align:center;margin:0">5</p><p class="small" style="position:absolute;left:296px;top:480px;width:60px;text-align:center;margin:0">10</p><p class="small" style="position:absolute;left:426px;top:480px;width:60px;text-align:center;margin:0">15</p><p class="small" style="position:absolute;left:557px;top:480px;width:60px;text-align:center;margin:0">20</p><p class="small" style="position:absolute;left:688px;top:480px;width:60px;text-align:center;margin:0">25</p><p class="small" style="position:absolute;left:819px;top:480px;width:60px;text-align:center;margin:0">30</p><p class="small" style="position:absolute;left:950px;top:480px;width:60px;text-align:center;margin:0">35</p><p class="small" style="position:absolute;left:90px;top:514px;width:890px;text-align:center;margin:0">Program year · ¢ per kWh, nominal, on about 16 TWh of yearly sales</p><p class="small" style="position:absolute;left:666px;top:66px;width:520px;margin:0;font-weight:600;color:#B8441C;white-space:nowrap">Bill: +0.5 ¢ at most, year 7</p><p class="small" style="position:absolute;left:352px;top:164px;width:560px;margin:0;font-weight:600;color:#0F3D3E;white-space:nowrap">Net: −2.0 ¢ in year 7 to −4.0 ¢ by year 32</p><p class="small" style="position:absolute;left:430px;top:414px;width:460px;margin:0;font-weight:600;color:#8A5F0E;white-space:nowrap">Outage losses avoided: −2.5 to −4.1 ¢</p><p class="small" style="position:absolute;left:150px;top:445px;width:240px;margin:0;white-space:nowrap">Stages 0–3 in service</p></div>
+<div class="col" style="flex:1;gap:16px">
+<h3>Reliability, expected per customer per year</h3>
+<div class="tile teal anim" style="--i:0;padding:18px 24px"><p class="big" style="font-size:48px">SAIDI −5 h</p><p class="small">about 300 fewer minutes without power, about a fifth of the 27 hours a typical customer saw in 2023</p></div>
+<div class="tile gold anim" style="--i:1;padding:18px 24px"><p class="big" style="font-size:48px">SAIFI −0.15</p><p class="small">fewer interruptions: north-east customers no longer lose power in most island splits</p></div>
+<div class="tile plum anim" style="--i:2;padding:18px 24px"><p class="big" style="font-size:48px">CAIFI lower</p><p class="small">customers who are interrupted are hit less often; south-west customers see no change</p></div>
+</div>
+</div>
+<p class="foot">Bill line: capital payments for each stage over 30 years at 7.2% (DOE loan and equity; GRIP grant on half the HTLS), plus O&amp;M and losses, minus half the southern-energy saving; costs and savings +2%/yr. Net line also subtracts outage losses avoided and fewer load sheds. Reliability: island-wide events only, one every 2 years; 2023 SAIDI from LBNL.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>Three lines, with federal financing: a GRIP grant for half the HTLS work and a DOE Energy Dominance Financing loan for 80% of the rest. The coral line is what the model adds to the average bill, in cents per kWh: it peaks at about half a cent in year 7, when all four links are paid for, and shrinks as savings grow with fuel prices, falling below zero after year 32 as the first 30-year payments end. The dashed gold line is what customers and businesses no longer lose to outages, per kWh. The thick dark line is the net: about 2 cents a kWh better off in year 7 and about 4 cents by year 32. Without federal financing the bill line would peak at about 1.1 cents. The reliability figures are expected values from island-wide events alone; everyday local outages, which make up most of SAIDI today, are not changed by this model.</aside>
+</section>
+
+<section id="contract" class="withfoot">
+<p class="eyebrow">HOW THE PROJECTS ARE CONTRACTED AND FINANCED</p>
+<h2>Transmission assets, financed over 30 years with a DOE loan and a GRIP grant; the contract route is still open</h2>
+<div class="row" style="gap:40px;margin-top:24px;align-items:flex-start">
+<div style="width:760px">
+<table class="t" style="margin-top:0">
+<tr><th style="width:38%">Financing basis</th><th>As modelled</th></tr>
+<tr><td>Term</td><td>30 years, level payments</td></tr>
+<tr><td>Grant</td><td>GRIP (SPARK), half the HTLS work: $169 M</td></tr>
+<tr><td>Capital structure</td><td>80% DOE loan at Treasury + 0.375% (≈ 5.1%), 30 years; 20% equity at 15.6%</td></tr>
+<tr><td>Cost of capital</td><td>7.2% blended, against 11.6% without federal financing</td></tr>
+<tr><td>Income tax</td><td>37.5%; no Act 60 generation decree, since these are not generating assets</td></tr>
+<tr><td>Capital payments</td><td>≈ $170 M a year at full build</td></tr>
+</table>
+</div>
+<div style="flex:1">
+<table class="t" style="margin-top:0">
+<tr><th style="width:30%">Route</th><th style="width:36%">For</th><th>Against</th></tr>
+<tr><td class="tag">Regulated rate base</td><td>Lowest cost of capital; Energy Bureau approval</td><td>Utility balance sheet; slower procurement</td></tr>
+<tr><td class="tag">30-year infrastructure contract</td><td>Private capital; vendor performance guarantees on converters</td><td>Higher cost of capital than modelled</td></tr>
+<tr><td class="tag">Federal grant and loan</td><td>GRIP grant and DOE loan cut the cost of capital to 7.2%</td><td>Grant and loan must fund separate parts; GRIP round not yet open</td></tr>
+</table>
+</div>
+</div>
+<p class="foot">Open items for counsel and the Energy Bureau: who owns and operates the converters and condensers, whether condensers can be paid for inertia and system-strength services, and the tax treatment of grid assets.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>The first study financed every asset through 30-year energy-only PPOAs. These are transmission assets that sell no energy, so the natural routes are the regulated rate base or an availability-based infrastructure contract. The payback now assumes federal financing: a GRIP grant, offered in 2026 as SPARK, for half the HTLS re-conductoring, and a DOE Energy Dominance Financing loan for 80% of the rest at Treasury plus 0.375% over 30 years, with 20% equity. That brings the blended cost of capital from 11.6% to about 7.2%. A DOE-financed project generally cannot also benefit from other federal funds, so the grant must pay for a separate component; counsel should confirm. FEMA, HUD and DOE’s Puerto Rico resilience funds are left out because they disburse too slowly.</aside>
+</section>
+
+<section id="gains" class="withfoot">
+<p class="eyebrow">WHAT PUERTO RICO GAINS · ECONOMIC DEVELOPMENT</p>
+<h2>A north-east that stays lit through grid failures protects the island’s main economy</h2>
+<div class="row" style="margin-top:24px">
+<div class="col" style="width:600px;gap:24px">
+<p class="lead" style="margin:0">Manufacturing, mostly pharmaceuticals and medical devices, makes up about 44% of Puerto Rico’s $129 billion GDP, and long outages are what investors and plant managers fear most.</p>
+<p class="lead" style="margin:0">Keeping the north-east on after a split, and restarting it from the south within hours, turns island-wide blackouts into regional events.</p>
+</div>
+<div class="tiles" style="flex:1">
+<div class="tile teal anim" style="--i:0"><p class="big">≈ $290 M</p><p class="small">a year of customer and business outage losses avoided, expected value</p></div>
+<div class="tile gold anim" style="--i:1"><p class="big">≈ $67 M</p><p class="small">a year of GDP output protected; about $3.3 billion over the life</p></div>
+<div class="tile anim" style="--i:2"><p class="big">≈ 600 MW</p><p class="small">more room for southern generation and large solar, steerable to the metro</p></div>
+<div class="tile plum anim" style="--i:3"><p class="big">Hours</p><p class="small">not days: 1,200 MW of the north-east restarted from the south through grid-forming converters</p></div>
+</div>
+</div>
+<p class="foot">GDP: Puerto Rico Planning Board via DDEC, FY 2025, $129.4 B; manufacturing $56.9 B. Outage losses: LBNL survey-based customer damage estimates. GDP output: Governor’s estimate of $230 M per day without power (April 2025).</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>The two economic numbers measure different things. Outage losses avoided use LBNL’s survey of what outages cost households, businesses and public customers. GDP output protected uses the Governor’s figure for lost economic activity per day, which is narrower. Both are expected values over many years, assuming one island-wide event every two years. The southern growth room also helps the island move generation and solar away from the metro over time, which was the first study’s aim.</aside>
+</section>
+
+<section id="next" class="dark">
+<p class="eyebrow">NEXT STEPS</p>
+<h2 style="color:#F6F4EF">What happens after this study</h2>
+<div class="row" style="gap:24px;margin-top:56px;flex:0"><div class="tile" style="flex:1;background:#174C4D;border-top-color:#F08A5D"><p class="big" style="color:#F08A5D">1</p><h3 style="color:#F6F4EF;margin-top:16px">Tower survey</h3><p class="small">Which towers have room for a second circuit; DC insulation, clearances and salt fog</p></div><div class="tile" style="flex:1;background:#174C4D;border-top-color:#F08A5D"><p class="big" style="color:#F08A5D">2</p><h3 style="color:#F6F4EF;margin-top:16px">Dynamic (EMT) study</h3><p class="small">Converter controls, fault clearing and condenser interaction</p></div><div class="tile" style="flex:1;background:#174C4D;border-top-color:#F08A5D"><p class="big" style="color:#F08A5D">3</p><h3 style="color:#F6F4EF;margin-top:16px">Split and restart scheme</h3><p class="small">Design and drill with the grid operator</p></div><div class="tile" style="flex:1;background:#174C4D;border-top-color:#F08A5D"><p class="big" style="color:#F08A5D">4</p><h3 style="color:#F6F4EF;margin-top:16px">Vendor bids</h3><p class="small">Converters and vacuum-flywheel condensers: Ansaldo Energia, Siemens Energy, Hitachi Energy</p></div><div class="tile" style="flex:1;background:#174C4D;border-top-color:#F08A5D"><p class="big" style="color:#F08A5D">5</p><h3 style="color:#F6F4EF;margin-top:16px">Contract and funding</h3><p class="small">GRIP (SPARK) application and DOE loan; route with the Energy Bureau</p></div></div>
+<p class="small" style="margin-top:48px;width:1400px">The findings rest on a steady-state screening model with typical equipment data. They show which corridors benefit and what the package needs; detailed engineering would confirm sizes, costs and the dynamic behaviour.</p>
+<img class="brand" src="assets/logo-white.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>Close with the core message: the package is cheaper than the first model because it reuses existing towers, but it asks more of technology. The tower survey and the dynamic study decide whether it is buildable; the stage gates decide when each step goes ahead.</aside>
+</section>
+
+<section id="seismic" class="withfoot">
+<p class="eyebrow">SEISMIC RISK · SOUTH COAST, FEMA DR-4473 EARTHQUAKE AREA</p>
+<h2 style="font-size:42px">A damaging earthquake in the assets’ life is plausible; current codes and three southern terminals keep the impact small</h2>
+<div style="margin-top:14px"><svg xmlns="http://www.w3.org/2000/svg" width="1680" height="250" viewBox="0 0 1680 250" font-family="Inter, sans-serif" role="img" aria-label="Earthquakes that caused damage or strong shaking on Puerto Rico's south coast, 1740 to 2020"><rect x="1298.7" y="20" width="320.0" height="170" fill="#D5EBDF"/><text x="1458.7" y="44" text-anchor="middle" font-size="18" font-weight="600" fill="#5E8C3A">Last 60 years</text><line x1="40" x2="1640" y1="130" y2="130" stroke="#8A8F98" stroke-width="2"/><line x1="146.7" x2="146.7" y1="124" y2="136" stroke="#8A8F98" stroke-width="2"/><text x="146.7" y="225" text-anchor="middle" font-size="20" fill="#5B6573">1750</text><line x1="413.3" x2="413.3" y1="124" y2="136" stroke="#8A8F98" stroke-width="2"/><text x="413.3" y="225" text-anchor="middle" font-size="20" fill="#5B6573">1800</text><line x1="680.0" x2="680.0" y1="124" y2="136" stroke="#8A8F98" stroke-width="2"/><text x="680.0" y="225" text-anchor="middle" font-size="20" fill="#5B6573">1850</text><line x1="946.7" x2="946.7" y1="124" y2="136" stroke="#8A8F98" stroke-width="2"/><text x="946.7" y="225" text-anchor="middle" font-size="20" fill="#5B6573">1900</text><line x1="1213.3" x2="1213.3" y1="124" y2="136" stroke="#8A8F98" stroke-width="2"/><text x="1213.3" y="225" text-anchor="middle" font-size="20" fill="#5B6573">1950</text><line x1="1480.0" x2="1480.0" y1="124" y2="136" stroke="#8A8F98" stroke-width="2"/><text x="1480.0" y="225" text-anchor="middle" font-size="20" fill="#5B6573">2000</text><text x="1394.7" y="172" text-anchor="middle" font-size="20" font-weight="600" fill="#0F3D3E">1981 · M5.7, 1987 · M4.6</text><text x="1394.7" y="194" text-anchor="middle" font-size="17" fill="#5B6573">light damage, Guayanilla and SW coast</text><circle cx="93.3" cy="130" r="18" fill="#B8441C" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="344.0" cy="130" r="10" fill="#E4572E" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="706.7" cy="130" r="10" fill="#E4572E" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="760.0" cy="130" r="10" fill="#E4572E" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="770.7" cy="130" r="18" fill="#B8441C" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="813.3" cy="130" r="10" fill="#E4572E" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="893.3" cy="130" r="10" fill="#E4572E" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="989.3" cy="130" r="10" fill="#E4572E" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="1042.7" cy="130" r="10" fill="#E4572E" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="1378.7" cy="130" r="10" fill="#E4572E" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="1410.7" cy="130" r="10" fill="#E4572E" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><circle cx="1586.7" cy="130" r="18" fill="#B8441C" fill-opacity="0.85" stroke="#F6F4EE" stroke-width="2"/><text x="73.3" y="92" text-anchor="start" font-size="20" font-weight="600" fill="#0F3D3E">1740 · VII</text><text x="73.3" y="70" text-anchor="start" font-size="17" fill="#5B6573">Ponce church destroyed</text><text x="770.7" y="92" text-anchor="middle" font-size="20" font-weight="600" fill="#0F3D3E">1867 · M7.3</text><text x="770.7" y="70" text-anchor="middle" font-size="17" fill="#5B6573">Ponce chimneys fell, tsunami</text><text x="1042.7" y="172" text-anchor="middle" font-size="20" font-weight="600" fill="#0F3D3E">1918 · M7.3</text><text x="1042.7" y="194" text-anchor="middle" font-size="17" fill="#5B6573">Mona Canyon, V–VI on south coast</text><text x="1560.7" y="92" text-anchor="end" font-size="20" font-weight="600" fill="#0F3D3E">2020 · M6.4</text><text x="1560.7" y="114" text-anchor="end" font-size="17" fill="#5B6573">Costa Sur 5–6 out 7–12 months</text></svg></div>
+<div class="row" style="gap:40px;margin-top:18px;align-items:flex-start">
+<div style="width:820px">
+<table class="t" style="margin-top:0">
+<tr><th style="width:68%">South coast, from the record since 1740</th><th>Chance</th></tr>
+<tr><td>Damaging-level shaking (VI+) at least once in 30 years</td><td style="font-weight:600">≈ 3 in 4</td></tr>
+<tr><td>A 2020-class event (VII+) in 30 years</td><td style="font-weight:600">≈ 1 in 4</td></tr>
+<tr><td>M6+ aftershock of the 2020 sequence, per year now</td><td style="font-weight:600">≈ 5–10%</td></tr>
+</table>
+</div>
+<div style="flex:1">
+<table class="t" style="margin-top:0">
+<tr><th style="width:44%">January 2020, M6.4</th><th>What happened</th></tr>
+<tr><td>Costa Sur 5–6, built 1972–73</td><td>Structural and transformer damage; out 7 and 12 months</td></tr>
+<tr><td>EcoEléctrica, about 2000</td><td>Tripped on vibration; structures within design criteria</td></tr>
+<tr style="font-weight:600;background:#D5EBDF"><td>This package</td><td>Converters to current codes at Costa Sur, Aguirre and AES; condensers in the north-east</td></tr>
+</table>
+</div>
+</div>
+<p class="foot">Events: Red Sísmica de Puerto Rico significant-earthquake list (1740–1987, south-coast damage or strong shaking) plus the 2020 sequence. Chances: Poisson rates from that record (14 events, 3 at VII+, in 286 years); older record incomplete. Aftershock chance: USGS OFR 2020-1009. Not a site hazard study.</p>
+<img class="brand" src="assets/logo-black.png" alt="Options PSC Consultants logo">
+<p class="studymark">This is a study model, not for performance</p>
+<div class="pgno"></div>
+<aside>The south coast has felt damaging shaking about every 20 years since 1740, and three times strongly enough to wreck buildings: 1740, 1867 and 2020. Over 30 years that record implies roughly a three-in-four chance of damaging-level shaking and a one-in-four chance of a 2020-class event. Four of the eight converter stations sit on that coast, at Costa Sur, Aguirre and AES. They would be designed to the 2025 USGS Puerto Rico hazard model, with transformers and converter equipment seismically qualified (IEEE 693) and site studies for liquefaction on coastal fill. Because the links land at three separate southern sites and the AC circuits stay in service beside them, a single event can no longer cut the north-east off from the south, and the condensers in the north-east are outside the area.</aside>
+</section>
+
+</div>
+<div id="nav"><button id="prev" aria-label="Previous slide">&#8592;</button><span id="num"></span><button id="next" aria-label="Next slide">&#8594;</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];let i=0;
+const stage=document.getElementById('stage'),num=document.getElementById('num');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`;stage.style.transformOrigin='0 0';stage.style.left='50%';stage.style.top='50%';}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>{s.classList.toggle('active',j===i);if(j===i){s.querySelectorAll('.anim').forEach(a=>{a.style.animation='none';a.offsetHeight;a.style.animation='';});}});num.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);else if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));tx=null});
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
